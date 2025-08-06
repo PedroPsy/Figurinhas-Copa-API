@@ -1,25 +1,20 @@
 package br.ufpb.dcx.dsc.figurinhas.models;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table
 public class Figurinha {
+
 
     private String playerName;
     private String countryName;
     private Long countryId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-
-    private static Long IdSequenceCounter = 0L;
-
     public Figurinha() {
     }
-
-    public Figurinha(Long countryId, String playerName, String countryName){
-        this.playerName = playerName;
-        this.countryName = countryName;
-        this.countryId = countryId;
-        this.id = Figurinha.IdSequenceCounter++;
-    }
-
-
     public String getPlayerName() {
         return playerName;
     }
